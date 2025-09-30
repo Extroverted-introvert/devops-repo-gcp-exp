@@ -65,3 +65,27 @@
    65  cd ~/gcp-course/deploying-apps-to-gcp
    66  gcloud builds submit --tag us-central1-docker.pkg.dev/$DEVSHELL_PROJECT_ID/devops-demo/cloud-run-image:v0.1 .
    67  history > history.txt
+   68  nano history.txt 
+   69  curl -sS https://webi.sh/gh | sh
+   70  gh auth login
+   71  GITHUB_USERNAME=$(gh api user -q ".login")
+   72  git config --global user.name "${GITHUB_USERNAME}"
+   73  git config --global user.email "${USER_EMAIL}"
+   74  gh repo create devops-repo-gcp-exp --public
+   75  ls
+   76  git init
+   77  git add origin devops-repo-gcp-exp
+   78  git remote add origin devops-repo-gcp-exp
+   79  git add .
+   80  git commit -m "[Addition}: starter file"
+   81  git push origin
+   82  git push origin main
+   83  git push -u origin main
+   84  git branch -M main
+   85  git push -u origin main
+   86  git remote add origin https://github.com/Extroverted-introvert/devops-repo-gcp-exp.git
+   87  git remote update origin https://github.com/Extroverted-introvert/devops-repo-gcp-exp.git
+   88  git remote set-url origin https://github.com/Extroverted-introvert/devops-repo-gcp-exp.git
+   89  git branch -M main
+   90  git push -u origin main
+   91  history > history.txt

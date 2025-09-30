@@ -1,0 +1,67 @@
+    1  mkdir gcp-course
+    2  cd gcp-course
+    3  mkdir deploying-apps-to-gcp
+    4  cd deploying-apps-to-gcp
+    5  ls
+    6  nano main.py
+    7  mkdir templates
+    8  nano layout.html
+    9  nano index.html
+   10  cd ..
+   11  nano requirements.txt
+   12  nano Dockerfile
+   13  ls
+   14  cd
+   15  ls
+   16  cd gcp-course/
+   17  ls
+   18  cd deploying-apps-to-gcp/
+   19  ls
+   20  cd ..
+   21  ls
+   22  mv Dockerfile deploying-apps-to-gcp/
+   23  ls
+   24  cd deploying-apps-to-gcp/
+   25  ls
+   26  cd ..
+   27  mv requirements.txt deploying-apps-to-gcp/
+   28  ls
+   29  cd deploying-apps-to-gcp/
+   30  docker build -t test-python .
+   31  docker run --rm -p 8080:8080 test-python
+   32  ls
+   33  mv index.html templates/
+   34  mv layout.html templates/
+   35  ls
+   36  docker build -t test-python .
+   37  docker run --rm -p 8080:8080 test-python
+   38  ls
+   39  nano app.yaml
+   40  gcloud app create --region=us-central
+   41  gcloud app deploy --version=one --quiet
+   42  ls
+   43  nano main.py 
+   44  gcloud app deploy --version=two --no-promote --quiet
+   45  gcloud container clusters get-credentials cluster-1 --zone us-central1-c --project qwiklabs-gcp-04-7599b23bfb4f
+   46  kubectl get pods
+   47  kubectl get nodes
+   48  ls
+   49  cd gcp-course/deploying-apps-to-gcp/
+   50  ls
+   51  nano main.py 
+   52  nano kubernetes-config.yaml
+   53  [200~gcloud artifacts repositories create devops-demo     --repository-format=docker \
+   54  gcloud artifacts repositories create devops-demo     --repository-format=docker     --location=us-central1
+   55  gcloud auth configure-docker us-central1-docker.pkg.dev
+   56  cd ~/gcp-course/deploying-apps-to-gcp
+   57  gcloud builds submit --tag us-central1-docker.pkg.dev/$DEVSHELL_PROJECT_ID/devops-demo/devops-image:v0.2 .
+   58  nano kubernetes-config.yaml
+   59  kubectl apply -f kubernetes-config.yaml
+   60  kubectl get pods
+   61  kubectl get services
+   62  kubectl get pods
+   63  kubectl get services
+   64  nano main.py 
+   65  cd ~/gcp-course/deploying-apps-to-gcp
+   66  gcloud builds submit --tag us-central1-docker.pkg.dev/$DEVSHELL_PROJECT_ID/devops-demo/cloud-run-image:v0.1 .
+   67  history > history.txt
